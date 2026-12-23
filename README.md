@@ -21,10 +21,13 @@ npm start
 
 ## Before launch (Sam's decisions)
 
-1. **Prices** — set real prices in `lib/config.ts` (`plans[].price`).
-   Until then paid plans show “Price confirmed before payment” — no invented price.
-2. **Checkout** — set `site.checkoutUrl` in `lib/config.ts` once a payment
-   product exists for RegXtract.
+1. **Checkout** — Buy Now redirects to Freemius product 49351 / plan 87153
+   (£55, same product as EpicVin Pro; rename in Freemius if needed), set in
+   `lib/config.ts`.
+2. **Order-entry email** — `/api/order` emails REG + modal form to
+   `NOTIFY_EMAIL_TO` via Gmail SMTP. Set `GMAIL_USER`, `GMAIL_APP_PASSWORD`,
+   `NOTIFY_EMAIL_TO` in Vercel environment variables (see `.env.example`).
+   Never commit secret values — this repo is public.
 3. **Vehicle data** — connect a data provider; `/check` currently shows locked
    contents only and never invents vehicle data for a real registration.
 4. **Legal** — `/terms` and `/privacy` are marked drafts: add operating

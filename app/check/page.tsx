@@ -70,9 +70,9 @@ export default async function CheckPage({
               <div className="notice" style={{ marginBottom: 22 }}>
                 <Info size={20} aria-hidden="true" />
                 <span>
-                  <b>Launch note:</b> live vehicle-data and checkout connections
-                  are being finalised. Until they are switched on, this preview
-                  shows report contents only and no payment is taken.
+                  <b>Note:</b> this preview shows report contents only.
+                  Enter your registration on the home page to order the full
+                  report.
                 </span>
               </div>
               {site.checkoutUrl ? (

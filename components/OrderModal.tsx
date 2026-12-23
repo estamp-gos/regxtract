@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertCircle, Info, Lock, ShoppingCart, X } from "lucide-react";
+import { AlertCircle, LoaderCircle, Lock, ShoppingCart, X } from "lucide-react";
+import { site } from "@/lib/config";
 import { MiniPlate } from "./SampleReportCard";
 
 /**
  * Order details modal shown after a registration is entered.
- * Buy Now intentionally does not redirect anywhere yet — checkout is not
- * connected, and no details are submitted or stored.
+ * Buy Now first emails the entry (REG + form) via /api/order, then
+ * redirects to the Freemius checkout in lib/config.ts.
  */
 export default function OrderModal({
   reg,
@@ -21,7 +22,7 @@ export default function OrderModal({
   const [email, setEmail] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const firstFieldRef = useRef<HTMLInputElement>(null);
 
   const displayReg = reg.length > 4 ? `${reg.slice(0, -3)} ${reg.slice(-3)}` : reg;
@@ -40,9 +41,9 @@ export default function OrderModal({
     };
   }, [onClose]);
 
-  function buyNow(event: React.FormEvent) {
+  async function buyNow(event: React.FormEvent) {
     event.preventDefault();
-    setNotice("");
+    if (submitting) return;
 
     const yearNumber = Number(year);
     if (!model.trim()) return setError("Enter the vehicle model, e.g. Volkswagen Golf.");
@@ -55,8 +56,34 @@ export default function OrderModal({
     if (!agreed) return setError("Please tick the box to confirm you accept the non-refundable policy.");
 
     setError("");
-    // No redirect and no submission yet: checkout is not connected.
-    setNotice("Online checkout is coming soon — this button does not redirect anywhere yet, and your details have not been submitted.");
+    setSubmitting(true);
+    try {
+      const response = await fetch("/api/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          reg: displayReg,
+          model: model.trim(),
+          year,
+          email: email.trim(),
+          agreed,
+        }),
+      });
+      if (!response.ok) {
+        const data = (await response.json().catch(() => null)) as { error?: string } | null;
+        throw new Error(data?.error || "We could not submit your details. Please try again.");
+      }
+      // Entry email sent — now go to payment.
+      if (site.checkoutUrl) {
+        window.location.href = site.checkoutUrl;
+        return;
+      }
+      setSubmitting(false);
+      setError("Checkout is not available right now. Please try again later.");
+    } catch (err) {
+      setSubmitting(false);
+      setError(err instanceof Error ? err.message : "We could not submit your details. Please try again.");
+    }
   }
 
   return (
@@ -144,17 +171,15 @@ export default function OrderModal({
               <AlertCircle size={18} aria-hidden="true" /> {error}
             </p>
           )}
-          {notice && (
-            <p className="modal-notice" role="status">
-              <Info size={18} aria-hidden="true" /> {notice}
-            </p>
-          )}
-
-          <button className="btn btn-primary modal-buy" type="submit">
-            <ShoppingCart size={20} aria-hidden="true" /> Buy Now
+          <button className="btn btn-primary modal-buy" type="submit" disabled={submitting}>
+            {submitting ? (
+              <><LoaderCircle size={20} aria-hidden="true" className="spin" /> Submitting…</>
+            ) : (
+              <><ShoppingCart size={20} aria-hidden="true" /> Buy Now — {site.reportPrice}</>
+            )}
           </button>
           <p className="modal-secure">
-            <Lock size={14} aria-hidden="true" /> Secure checkout · Price confirmed before payment
+            <Lock size={14} aria-hidden="true" /> Secure checkout via Freemius · One-time payment
           </p>
         </form>
       </div>

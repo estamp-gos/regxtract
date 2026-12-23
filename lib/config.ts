@@ -1,11 +1,13 @@
 /**
  * RegXtract site configuration.
  *
- * TODO (Sam's decisions before launch):
- * - Set real prices below (currently null = "price confirmed before payment").
- * - Set checkoutUrl once a payment provider/product exists for RegXtract.
- * - Connect a vehicle-data provider; /check currently shows a locked preview
- *   and never invents vehicle data for a real registration.
+ * Checkout: Freemius product 49351 / plan 87153 (Sam, 24 Dec 2026) — the
+ * same £55 product used on EpicVin Pro; rename it in Freemius if needed.
+ * Order-entry emails are sent by /api/order via Gmail SMTP using env vars
+ * GMAIL_USER, GMAIL_APP_PASSWORD, NOTIFY_EMAIL_TO (set them in Vercel —
+ * never commit secret values to this repo, it is public).
+ * TODO: connect a vehicle-data provider; /check shows a locked preview and
+ * never invents vehicle data for a real registration.
  */
 export const site = {
   name: "RegXtract",
@@ -13,7 +15,8 @@ export const site = {
   url: "https://regxtract.com",
   tagline: "UK vehicle history checks by registration number",
   email: "support@regxtract.com",
-  checkoutUrl: null as string | null,
+  checkoutUrl: "https://checkout.freemius.com/product/49351/plan/87153/" as string | null,
+  reportPrice: "£55",
 };
 
 export const plans = [
@@ -35,7 +38,7 @@ export const plans = [
   {
     id: "full",
     name: "Full report",
-    price: null as string | null,
+    price: "£55" as string | null,
     unit: "one vehicle",
     blurb: "The complete history check for a car you're serious about buying.",
     features: [
