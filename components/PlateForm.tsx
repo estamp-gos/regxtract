@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { AlertCircle, Search } from "lucide-react";
+import OrderModal from "./OrderModal";
 
 /** Loose UK registration validation: current, prefix, suffix and dateless styles. */
 export function normaliseReg(value: string) {
@@ -18,15 +18,15 @@ export function isPlausibleReg(reg: string) {
 export default function PlateForm({
   id = "reg",
   buttonLabel = "Check this car",
-  note = "Free preview first — see exactly what's checked before you pay.",
+  note = "Confirm the vehicle details next — price is confirmed before payment.",
 }: {
   id?: string;
   buttonLabel?: string;
   note?: string;
 }) {
-  const router = useRouter();
   const [value, setValue] = useState("");
   const [error, setError] = useState("");
+  const [modalReg, setModalReg] = useState<string | null>(null);
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -36,10 +36,11 @@ export default function PlateForm({
       return;
     }
     setError("");
-    router.push(`/check?reg=${encodeURIComponent(reg)}`);
+    setModalReg(reg);
   }
 
   return (
+    <>
     <form className="plate-form" onSubmit={submit} noValidate>
       <label className="plate-label" htmlFor={id}>
         Enter the registration number
@@ -83,5 +84,7 @@ export default function PlateForm({
         <p className="plate-note">{note}</p>
       )}
     </form>
+    {modalReg && <OrderModal reg={modalReg} onClose={() => setModalReg(null)} />}
+    </>
   );
 }

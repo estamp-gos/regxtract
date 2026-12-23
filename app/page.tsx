@@ -39,7 +39,7 @@ export default function HomePage() {
             <PlateForm id="hero-reg" />
 
             <div className="hero-points">
-              <span><Check size={18} aria-hidden="true" /> Free preview first</span>
+              <span><Check size={18} aria-hidden="true" /> Sample report available</span>
               <span><Timer size={18} aria-hidden="true" /> Report in minutes</span>
               <span><Lock size={18} aria-hidden="true" /> No account needed</span>
             </div>
@@ -225,13 +225,13 @@ export default function HomePage() {
               <h2>Found a car you like?</h2>
               <p>
                 Check it now, while walking away is still free. Enter the
-                registration and start with the free preview.
+                registration and confirm the vehicle details.
               </p>
             </div>
             <PlateForm
               id="cta-reg"
-              buttonLabel="Start free preview"
-              note="Free preview · No account needed · Full price confirmed before payment"
+              buttonLabel="Check this car"
+              note="No account needed · Full price confirmed before payment"
             />
           </div>
         </div>

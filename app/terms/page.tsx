@@ -42,9 +42,10 @@ export default function TermsPage() {
 
           <h2>Payments and refunds</h2>
           <p>
-            The price of a full report is confirmed before payment. Refund
-            terms for reports that cannot be generated will be confirmed here
-            before launch.
+            The price of a full report is confirmed before payment. Reports are
+            digital products: payment is non-refundable once the report has
+            been generated. If a report cannot be generated at all, contact us
+            and we will put it right.
           </p>
 
           <h2>Acceptable use</h2>
