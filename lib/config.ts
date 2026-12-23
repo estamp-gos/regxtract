@@ -21,21 +21,6 @@ export const site = {
 
 export const plans = [
   {
-    id: "preview",
-    name: "Free preview",
-    price: "£0",
-    unit: "per check",
-    blurb: "Confirm you've found the right vehicle before you pay anything.",
-    features: [
-      "Registration format validation",
-      "Check categories included in the full report",
-      "Sample report access",
-      "No account needed",
-    ],
-    cta: "Start a free preview",
-    featured: false,
-  },
-  {
     id: "full",
     name: "Full report",
     price: "£55" as string | null,
@@ -52,20 +37,5 @@ export const plans = [
     ],
     cta: "Get the full report",
     featured: true,
-  },
-  {
-    id: "bundle",
-    name: "3-check bundle",
-    price: null as string | null,
-    unit: "three vehicles",
-    blurb: "Comparing a shortlist? Check every finalist, not just the favourite.",
-    features: [
-      "Everything in the full report",
-      "Three separate registrations",
-      "Use checks when you're ready",
-      "Side-by-side shortlist decisions",
-    ],
-    cta: "Compare three cars",
-    featured: false,
   },
 ];

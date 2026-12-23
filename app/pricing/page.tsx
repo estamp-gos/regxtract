@@ -6,7 +6,7 @@ import { plans } from "@/lib/config";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "RegXtract pricing: start with a free preview, then unlock the full UK vehicle history report. No subscriptions, price confirmed before payment.",
+    "RegXtract pricing: the full UK vehicle history report for £55 one-time. No subscriptions, no hidden fees.",
 };
 
 export default function PricingPage() {
@@ -15,20 +15,20 @@ export default function PricingPage() {
       <section className="page-hero">
         <div className="wrap">
           <span className="eyebrow">Pricing</span>
-          <h1>Start free. Pay only for the full picture.</h1>
+          <h1>One report. One clear price.</h1>
           <p>
-            One-off checks, no subscription, and the exact price is always
-            confirmed before you pay — never after.
+            The complete vehicle history report for £55 one-time. No
+            subscription, no hidden fees.
           </p>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap">
-          <div className="grid grid-3">
+          <div className="grid" style={{ maxWidth: 480, marginInline: "auto" }}>
             {plans.map((plan) => (
               <article className={`card plan${plan.featured ? " featured" : ""}`} key={plan.id}>
-                {plan.featured && <span className="plan-tag">Most popular</span>}
+                {plan.featured && <span className="plan-tag">One-time payment</span>}
                 <h3>{plan.name}</h3>
                 {plan.price ? (
                   <p className="price">{plan.price} <small>/ {plan.unit}</small></p>

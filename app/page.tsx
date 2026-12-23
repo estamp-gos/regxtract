@@ -54,7 +54,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="stat"><b>{checkCategories.length} check areas</b><span>Finance, stolen, write-off, mileage &amp; more</span></div>
           <div className="stat"><b>1 registration</b><span>That's all you need to start</span></div>
-          <div className="stat"><b>Free preview</b><span>See what's included before paying</span></div>
+          <div className="stat"><b>£55 one-time</b><span>Complete report, no subscription</span></div>
           <div className="stat"><b>Plain English</b><span>Clear pass / flag results, no jargon</span></div>
         </div>
       </section>
@@ -168,13 +168,13 @@ export default function HomePage() {
         <div className="wrap">
           <div className="section-head center">
             <span className="eyebrow"><ClipboardCheck size={15} aria-hidden="true" /> Pricing</span>
-            <h2>Start free. Pay only for the full picture.</h2>
-            <p>No subscriptions and no hidden fees — the price is always confirmed before payment.</p>
+            <h2>One report. One clear price.</h2>
+            <p>No subscriptions and no hidden fees — £55 one-time for the complete vehicle history report.</p>
           </div>
-          <div className="grid grid-3">
+          <div className="grid" style={{ maxWidth: 480, marginInline: "auto" }}>
             {plans.map((plan) => (
               <article className={`card plan${plan.featured ? " featured" : ""}`} key={plan.id}>
-                {plan.featured && <span className="plan-tag">Most popular</span>}
+                {plan.featured && <span className="plan-tag">One-time payment</span>}
                 <h3>{plan.name}</h3>
                 {plan.price ? (
                   <p className="price">{plan.price} <small>/ {plan.unit}</small></p>
