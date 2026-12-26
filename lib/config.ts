@@ -14,7 +14,7 @@ export const site = {
   domain: "regxtract.com",
   url: "https://regxtract.com",
   tagline: "UK vehicle history checks by registration number",
-  email: "support@regxtract.com",
+  email: "pdf-report@docukit.site",
   checkoutUrl: "https://checkout.freemius.com/product/49351/plan/87153/" as string | null,
   reportPrice: "£55",
 };
