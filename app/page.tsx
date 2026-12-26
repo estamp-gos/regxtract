@@ -27,13 +27,16 @@ export default function HomePage() {
               <ShieldCheck size={15} aria-hidden="true" /> UK vehicle history checks
             </span>
             <h1>
-              Know the car <span className="hl">before</span> you buy it.
+              Know your car&apos;s <span className="hl">full history</span>.
             </h1>
             <p className="hero-lede">
               A shiny advert can't tell you about outstanding finance, a
               write-off past, or clocked mileage. Enter the registration number
-              and RegXtract extracts the history that matters — before your
-              money changes hands.
+              and RegXtract extracts the history that matters.{" "}
+              <strong>
+                For security and to prevent fraud, only the vehicle&apos;s
+                registered owner can buy a report.
+              </strong>
             </p>
 
             <PlateForm id="hero-reg" />
