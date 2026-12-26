@@ -8,7 +8,7 @@ import { site } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Vehicle check preview",
-  description: "Preview the checks included in a full RegXtract vehicle history report.",
+  description: "Preview the details included in a full RegXtract vehicle report.",
   robots: { index: false, follow: false },
 };
 
@@ -29,8 +29,8 @@ export default async function CheckPage({
           <h1>{reg ? <>Your check for <MiniPlate reg={displayReg} /></> : "Check a vehicle"}</h1>
           <p>
             {reg
-              ? "Here's exactly what the full report will investigate for this registration. Results unlock with the full report — we never guess or invent vehicle data."
-              : "Enter a UK registration number to preview the checks included in the full report."}
+              ? "Here's exactly what the full report will include for this registration. Details unlock with the full report — we never guess or invent vehicle data."
+              : "Enter a UK registration number to preview the details included in the full report."}
           </p>
           {!reg && <PlateForm id="check-reg" />}
         </div>
@@ -60,12 +60,11 @@ export default async function CheckPage({
             </div>
 
             <div>
-              <h2 style={{ fontSize: "1.7rem", marginBottom: 12 }}>Unlock the full history</h2>
+              <h2 style={{ fontSize: "1.7rem", marginBottom: 12 }}>Unlock the full report</h2>
               <p style={{ color: "var(--muted)", marginBottom: 20 }}>
-                The full report replaces every locked row with a clear pass,
-                flag or risk result for {displayReg}, plus the detail behind
-                it — so you can question the seller with evidence, not
-                suspicion.
+                The full report replaces every locked row with the confirmed
+                detail for {displayReg} — engine type, gearbox, make, model,
+                weight, doors, fuel type and technical specifications.
               </p>
               <div className="notice" style={{ marginBottom: 22 }}>
                 <Info size={20} aria-hidden="true" />

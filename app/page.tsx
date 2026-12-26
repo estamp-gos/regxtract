@@ -30,9 +30,9 @@ export default function HomePage() {
               Know your car&apos;s <span className="hl">full history</span>.
             </h1>
             <p className="hero-lede">
-              A shiny advert can't tell you about outstanding finance, a
-              write-off past, or clocked mileage. Enter the registration number
-              and RegXtract extracts the history that matters.{" "}
+              Enter the registration number and RegXtract extracts your
+              vehicle's engine type, gearbox, make, model, weight, doors,
+              fuel type and technical specifications.{" "}
               <strong>
                 For security and to prevent fraud, only the vehicle&apos;s
                 registered owner can buy a report.
@@ -55,10 +55,10 @@ export default function HomePage() {
       {/* ---------- Strip ---------- */}
       <section className="strip" aria-label="What a RegXtract report covers">
         <div className="wrap">
-          <div className="stat"><b>{checkCategories.length} check areas</b><span>Finance, stolen, write-off, mileage &amp; more</span></div>
+          <div className="stat"><b>{checkCategories.length} detail areas</b><span>Engine, gearbox, make, model, fuel &amp; more</span></div>
           <div className="stat"><b>1 registration</b><span>That's all you need to start</span></div>
           <div className="stat"><b>£55 one-time</b><span>Complete report, no subscription</span></div>
-          <div className="stat"><b>Plain English</b><span>Clear pass / flag results, no jargon</span></div>
+          <div className="stat"><b>Plain English</b><span>Clear vehicle details, no jargon</span></div>
         </div>
       </section>
 
@@ -66,16 +66,16 @@ export default function HomePage() {
       <section className="section" id="what-we-check">
         <div className="wrap">
           <div className="section-head center">
-            <span className="eyebrow"><FileSearch size={15} aria-hidden="true" /> What we check</span>
-            <h2>The red flags a test drive won't show you</h2>
+            <span className="eyebrow"><FileSearch size={15} aria-hidden="true" /> What's included</span>
+            <h2>Everything your report includes</h2>
             <p>
-              Every full report works through the same core checks used by
-              careful buyers across the UK — presented as a clear pass, flag,
-              or risk result for each one.
+              Every full report covers the same six areas — engine, gearbox,
+              make and model, weight and doors, fuel type and technical
+              specifications — presented clearly in plain English.
             </p>
           </div>
-          <div className="grid grid-4">
-            {checkCategories.slice(0, 8).map(({ title, blurb, icon: Icon, tone }) => (
+          <div className="grid grid-3">
+            {checkCategories.map(({ title, blurb, icon: Icon, tone }) => (
               <article className={`card${tone ? ` ${tone}` : ""}`} key={title}>
                 <div className="icon"><Icon size={24} aria-hidden="true" /></div>
                 <h3>{title}</h3>
@@ -85,7 +85,7 @@ export default function HomePage() {
           </div>
           <p style={{ textAlign: "center", marginTop: 32 }}>
             <Link className="btn btn-ghost" href="/sample-report">
-              See every check in the sample report <ArrowRight size={17} aria-hidden="true" />
+              See everything in the sample report <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </p>
         </div>
@@ -96,7 +96,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="section-head center">
             <span className="eyebrow"><Sparkles size={15} aria-hidden="true" /> How it works</span>
-            <h2>Three steps between you and a safer purchase</h2>
+            <h2>Three steps to your full vehicle report</h2>
           </div>
           <div className="grid grid-3">
             <article className="card step">
@@ -112,18 +112,17 @@ export default function HomePage() {
               <div className="step-num">2</div>
               <h3>Unlock the full report</h3>
               <p>
-                Pay once for the complete history — finance, stolen and
-                write-off markers, mileage, MOT, keepers, plate changes and
-                recalls.
+                Pay once for the complete report — engine type, gearbox,
+                make and model, weight and doors, fuel type and technical
+                specifications.
               </p>
             </article>
             <article className="card step">
               <div className="step-num">3</div>
-              <h3>Buy, bargain, or walk away</h3>
+              <h3>Know your vehicle</h3>
               <p>
-                Use clear pass / flag results to ask the right questions,
-                negotiate with evidence, or avoid an expensive mistake
-                altogether.
+                Keep the downloadable report for insurance, selling, or
+                simply knowing exactly what you drive.
               </p>
             </article>
           </div>
@@ -134,31 +133,31 @@ export default function HomePage() {
       <section className="section">
         <div className="wrap split">
           <div>
-            <span className="eyebrow"><Eye size={15} aria-hidden="true" /> Why check first</span>
+            <span className="eyebrow"><Eye size={15} aria-hidden="true" /> Why it matters</span>
             <h2 style={{ fontSize: "clamp(1.8rem,3.4vw,2.5rem)", margin: "16px 0 12px" }}>
-              The cheapest time to find a problem is before you own it
+              Know exactly what you drive
             </h2>
             <p style={{ color: "var(--muted)", fontSize: "1.05rem" }}>
-              Sellers don't always know — or mention — a car's full past. A
-              history check turns guesswork into specific, answerable
-              questions.
+              Engine type, gearbox, weight, doors and fuel type affect
+              insurance, running costs and resale value. Your report puts
+              the key details in one place.
             </p>
             <ul className="tick-list">
               <li>
                 <BadgeCheck size={22} aria-hidden="true" />
-                <span><b>Finance still owed?</b><span>The lender may have a claim on the car, even after you've paid the seller.</span></span>
+                <span><b>Hybrid, electric, petrol or diesel?</b><span>Confirm the exact engine and fuel type recorded for your vehicle.</span></span>
               </li>
               <li>
                 <BadgeCheck size={22} aria-hidden="true" />
-                <span><b>Written off and repaired?</b><span>Past insurance damage affects safety, insurance and resale value.</span></span>
+                <span><b>Which gearbox is fitted?</b><span>Manual or automatic, gears and transmission type — confirmed from the registration.</span></span>
               </li>
               <li>
                 <BadgeCheck size={22} aria-hidden="true" />
-                <span><b>Mileage that doesn't add up?</b><span>Recorded readings expose clocking and gaps worth querying.</span></span>
+                <span><b>Exact make and model?</b><span>The precise variant matters for parts, insurance and value.</span></span>
               </li>
               <li>
                 <BadgeCheck size={22} aria-hidden="true" />
-                <span><b>Stolen or cloned?</b><span>Police and insurance markers protect you from buying a car that gets seized.</span></span>
+                <span><b>Weight and doors?</b><span>Recorded weight and door count, plus the available technical specifications.</span></span>
               </li>
             </ul>
           </div>
@@ -172,7 +171,7 @@ export default function HomePage() {
           <div className="section-head center">
             <span className="eyebrow"><ClipboardCheck size={15} aria-hidden="true" /> Pricing</span>
             <h2>One report. One clear price.</h2>
-            <p>No subscriptions and no hidden fees — £55 one-time for the complete vehicle history report.</p>
+            <p>No subscriptions and no hidden fees — £55 one-time for the complete vehicle details report.</p>
           </div>
           <div className="grid" style={{ maxWidth: 480, marginInline: "auto" }}>
             {plans.map((plan) => (

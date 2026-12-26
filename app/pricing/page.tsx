@@ -50,8 +50,8 @@ export default function PricingPage() {
 
           <p className="pricing-note">
             <ShieldCheck size={17} aria-hidden="true" style={{ verticalAlign: "-3px", color: "var(--green)" }} />{" "}
-            A single history check costs a fraction of one hidden problem —
-            outstanding finance or a write-off past can cost thousands.
+            One report with your engine type, gearbox, make, model, weight,
+            doors, fuel type and technical specifications — no subscription.
           </p>
           <p className="pricing-note">
             Not sure which you need? <Link href="/sample-report">Read the sample report first</Link> —

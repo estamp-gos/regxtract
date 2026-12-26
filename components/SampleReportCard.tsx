@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, TriangleAlert } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const rows = [
-  { label: "Outstanding finance", badge: "Clear", tone: "badge-pass", icon: CheckCircle2 },
-  { label: "Stolen markers", badge: "Clear", tone: "badge-pass", icon: CheckCircle2 },
-  { label: "Write-off history", badge: "Clear", tone: "badge-pass", icon: CheckCircle2 },
-  { label: "Mileage records", badge: "1 gap to query", tone: "badge-flag", icon: TriangleAlert },
-  { label: "MOT history", badge: "Valid · 8 months left", tone: "badge-pass", icon: CheckCircle2 },
-  { label: "Keeper history", badge: "3 keepers", tone: "badge-pass", icon: CheckCircle2 },
+  { label: "Engine type — hybrid or electric", badge: "Petrol engine", tone: "badge-pass", icon: CheckCircle2 },
+  { label: "Gearbox & transmission", badge: "6-speed manual", tone: "badge-pass", icon: CheckCircle2 },
+  { label: "Make & model details", badge: "VW Golf 1.5 TSI", tone: "badge-pass", icon: CheckCircle2 },
+  { label: "Vehicle weight & number of doors", badge: "5 doors", tone: "badge-pass", icon: CheckCircle2 },
+  { label: "Fuel type", badge: "Petrol", tone: "badge-pass", icon: CheckCircle2 },
+  { label: "Available technical specifications", badge: "Full spec included", tone: "badge-pass", icon: CheckCircle2 },
 ];
 
 export function MiniPlate({ reg }: { reg: string }) {
@@ -42,10 +42,10 @@ export default function SampleReportCard({ cta = true }: { cta?: boolean }) {
           </div>
         </div>
         <div>
-          <h3 style={{ fontSize: "1.1rem", marginBottom: 4 }}>Mostly clean history</h3>
+          <h3 style={{ fontSize: "1.1rem", marginBottom: 4 }}>Full vehicle details</h3>
           <p style={{ color: "var(--muted)", fontSize: "0.95rem" }}>
-            No finance, stolen or write-off markers. One mileage gap worth
-            asking the seller about before you buy.
+            Engine, gearbox, make and model, weight, doors, fuel type and
+            technical specifications — all in one report.
           </p>
         </div>
       </div>

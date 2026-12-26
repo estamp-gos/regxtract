@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | RegXtract",
   },
   description:
-    "Check a used car's history before you buy. Enter the UK registration number to uncover outstanding finance, stolen and write-off markers, mileage discrepancies, MOT history and more.",
+    "Enter your UK registration number to get your vehicle's engine type, gearbox, make, model, weight, doors, fuel type and technical specifications in one report.",
   keywords: [
     "car check",
     "vehicle history check",
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     "RegXtract",
   ],
   openGraph: {
-    title: "RegXtract — Know the car before you buy it",
+    title: "RegXtract — Know your car's full history",
     description:
-      "UK vehicle history checks by registration number: finance, stolen, write-off, mileage, MOT and keeper history.",
+      "UK vehicle reports by registration number: engine type, gearbox, make, model, weight, doors, fuel type and technical specifications.",
     url: site.url,
     siteName: site.name,
     locale: "en_GB",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "RegXtract — UK Vehicle History Check",
-    description: "Know the car before you buy it. Check by registration number at regxtract.com.",
+    description: "Know your car's full history. Check by registration number at regxtract.com.",
   },
   robots: { index: true, follow: true },
 };
