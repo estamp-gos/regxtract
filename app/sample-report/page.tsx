@@ -30,7 +30,7 @@ const history: [string, string, string][] = [
   ["Available technical specifications", "Full spec included", "badge-pass"],
 ];
 
-const mot: [string, string, string][] = [
+const specs: [string, string, string][] = [
   ["Engine", "1,498 cc", "130 bhp · turbocharged petrol (sample)"],
   ["Gearbox", "6-speed manual", "Front-wheel drive (sample)"],
   ["Weight", "1,320 kg", "5 doors · hatchback (sample)"],
@@ -110,7 +110,7 @@ export default function SampleReportPage() {
             <table className="table">
               <thead><tr><th>Area</th><th>Specification</th><th>Detail</th></tr></thead>
               <tbody>
-                {mot.map(([year, result, detail]) => (
+                {specs.map(([year, result, detail]) => (
                   <tr key={year}><td>{year}</td><td>{result}</td><td>{detail}</td></tr>
                 ))}
               </tbody>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Info } from "lucide-react";
 import { site } from "@/lib/config";
 
 export const metadata: Metadata = { title: "Terms of use" };
@@ -16,15 +15,6 @@ export default function TermsPage() {
       </section>
       <section className="section">
         <div className="wrap prose">
-          <div className="notice" style={{ marginBottom: 32 }}>
-            <Info size={20} aria-hidden="true" />
-            <span>
-              <b>Draft:</b> these terms are a starting draft for review before
-              launch, including the operating company details, refund policy
-              and any data guarantee.
-            </span>
-          </div>
-
           <h2>About RegXtract</h2>
           <p>
             RegXtract ({site.domain}) is an independent vehicle history check
@@ -36,8 +26,7 @@ export default function TermsPage() {
           <ul>
             <li>Reports are provided to help you decide whether to buy a specific vehicle.</li>
             <li>Always verify the VIN on the vehicle itself matches the V5C logbook and the registration you checked.</li>
-            <li>A report reflects the data available at the time it was generated; records can change afterwards.</li>
-            <li>A clear result means no marker was found in the data searched — it is not a guarantee of the vehicle's condition or title.</li>
+            <li>A report reflects the vehicle details at the time it was generated.</li>
           </ul>
 
           <h2>Payments and refunds</h2>

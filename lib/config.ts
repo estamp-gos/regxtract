@@ -6,8 +6,7 @@
  * Order-entry emails are sent by /api/order via Gmail SMTP using env vars
  * GMAIL_USER, GMAIL_APP_PASSWORD, NOTIFY_EMAIL_TO (set them in Vercel —
  * never commit secret values to this repo, it is public).
- * TODO: connect a vehicle-data provider; /check shows a locked preview and
- * never invents vehicle data for a real registration.
+ * /check shows a locked preview of the report contents.
  */
 export const site = {
   name: "RegXtract",
