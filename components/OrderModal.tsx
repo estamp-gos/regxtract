@@ -73,6 +73,20 @@ export default function OrderModal({
         const data = (await response.json().catch(() => null)) as { error?: string } | null;
         throw new Error(data?.error || "We could not submit your details. Please try again.");
       }
+      // Save the order so the thank-you page can auto-download the report.
+      try {
+        localStorage.setItem(
+          "regxtractOrder",
+          JSON.stringify({
+            reg: displayReg,
+            model: model.trim(),
+            year,
+            email: email.trim(),
+          })
+        );
+      } catch {
+        /* ignore */
+      }
       // Entry email sent — now go to payment.
       if (site.checkoutUrl) {
         window.location.href = site.checkoutUrl;
