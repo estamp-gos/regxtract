@@ -11,7 +11,7 @@ import { MiniPlate } from "./SampleReportCard";
  * is sent to the report API, which generates the PDF with RegXtract
  * branding (brandName: "RegXtract") and the download starts automatically.
  */
-const REPORT_API_BASE = "https://epicvinpro.store";
+const REPORT_API_BASE = "https://www.epicvinpro.store";
 
 type Order = {
   reg: string;
