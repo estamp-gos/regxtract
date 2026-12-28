@@ -19,6 +19,7 @@ type Order = {
   year: string;
   email: string;
   enrichment?: Record<string, unknown>;
+  pdfDownloadNotifiedAt?: string;
 };
 
 type Status = "idle" | "working" | "done" | "error" | "missing";
@@ -92,6 +93,40 @@ export default function ReportDownload() {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+
+      // Notify Sam by email that the customer downloaded the PDF (once).
+      if (!current.pdfDownloadNotifiedAt) {
+        try {
+          const notifyRes = await fetch(`${REPORT_API_BASE}/api/notify-download`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: current.email,
+              plate: current.reg,
+              carModel: current.model,
+              vehicleModel: current.model,
+              vehicleType: current.year,
+              brandName: "RegXtract",
+            }),
+          });
+          const notifyData = await notifyRes.json().catch(() => null);
+          if (notifyRes.ok && notifyData?.success) {
+            const saved = {
+              ...current,
+              enrichment,
+              pdfDownloadNotifiedAt: new Date().toISOString(),
+            };
+            setOrder(saved);
+            try {
+              localStorage.setItem("regxtractOrder", JSON.stringify(saved));
+            } catch {
+              /* ignore */
+            }
+          }
+        } catch {
+          /* notification is best-effort */
+        }
+      }
 
       setStatus("done");
       setMessage("Download started. If nothing happened, tap the button below.");
