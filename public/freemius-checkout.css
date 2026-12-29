@@ -1,0 +1,145 @@
+/* RegXtract — Stripe-style Freemius checkout
+   Hosted at https://www.regxtract.com/freemius-checkout.css
+   Paste that URL in Freemius: Plans -> Customization -> Custom Checkout CSS file */
+
+:root {
+  /* Primary / accent — Stripe purple */
+  --fs-ds-theme-primary-accent-color: #635bff;
+  --fs-ds-theme-primary-accent-color-hover: #544ee0;
+
+  /* Freemius brand palette -> Stripe purple shades */
+  --fs-ds-freemius-100: #eceaff;
+  --fs-ds-freemius-200: #d6d2ff;
+  --fs-ds-freemius-300: #b3adff;
+  --fs-ds-freemius-400: #8f88ff;
+  --fs-ds-freemius-500: #635bff;
+  --fs-ds-freemius-600: #544ee0;
+  --fs-ds-freemius-700: #453fc4;
+  --fs-ds-freemius-800: #3731a3;
+  --fs-ds-freemius-900: #2a2580;
+
+  /* Neutral palette — Stripe grays */
+  --fs-ds-neutral-10: #f7f7f8;
+  --fs-ds-neutral-100: #f0f0f2;
+  --fs-ds-neutral-200: #e6e6e9;
+  --fs-ds-neutral-300: #d8dae0;
+  --fs-ds-neutral-400: #b8bcc4;
+  --fs-ds-neutral-500: #9a9da3;
+  --fs-ds-neutral-600: #6b6f76;
+  --fs-ds-neutral-700: #4a4d57;
+  --fs-ds-neutral-800: #30313d;
+  --fs-ds-neutral-900: #1a1b25;
+
+  /* Success green */
+  --fs-ds-green-500: #00a86b;
+  --fs-ds-green-600: #008f5a;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto,
+    "Helvetica Neue", Arial, sans-serif !important;
+  color: #30313d;
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Inputs — Stripe style */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="password"],
+select,
+textarea {
+  border: 1px solid #d8dae0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  font-size: 15px !important;
+  color: #30313d !important;
+  background: #ffffff !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus,
+select:focus,
+textarea:focus {
+  border-color: #635bff !important;
+  box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.18) !important;
+  outline: none !important;
+}
+
+label {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #4a4d57 !important;
+}
+
+/* Primary pay button — Stripe style */
+button[type="submit"],
+input[type="submit"] {
+  background: #635bff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  box-shadow: 0 2px 6px rgba(99, 91, 255, 0.35) !important;
+  transition: background 0.15s ease !important;
+}
+
+button[type="submit"]:hover,
+input[type="submit"]:hover {
+  background: #544ee0 !important;
+}
+
+/* Links */
+a {
+  color: #635bff;
+}
+
+a:hover {
+  color: #544ee0;
+}
+
+/* Compact, cleaner spacing — closer to the Stripe feel */
+h1, h2, h3 {
+  letter-spacing: -0.02em !important;
+  color: #1a1b25 !important;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="password"],
+select {
+  padding: 11px 13px !important;
+  min-height: 44px !important;
+}
+
+input::placeholder {
+  color: #b8bcc4 !important;
+}
+
+label {
+  margin-bottom: 6px !important;
+}
+
+button[type="submit"],
+input[type="submit"] {
+  padding: 14px 20px !important;
+  letter-spacing: 0.01em !important;
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15px !important; }
+  label { font-size: 13px !important; }
+  input[type="text"], input[type="email"], input[type="tel"],
+  input[type="number"], input[type="password"], select {
+    font-size: 16px !important; /* prevents iOS zoom on focus */
+  }
+}
