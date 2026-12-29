@@ -1,7 +1,7 @@
 /**
  * RegXtract site configuration.
  *
- * Checkout: Freemius product 40149 / plan 91541 (Sam, 29 Dec 2026), £55.
+ * Checkout: Freemius product 49351 / plan 87153, £55 (restored 29 Dec 2026 per Sam).
  * Order-entry emails are sent by /api/order via Gmail SMTP using env vars
  * GMAIL_USER, GMAIL_APP_PASSWORD, NOTIFY_EMAIL_TO (set them in Vercel —
  * never commit secret values to this repo, it is public).
@@ -13,7 +13,7 @@ export const site = {
   url: "https://regxtract.com",
   tagline: "UK vehicle history checks by registration number",
   email: "pdf-report@docukit.site",
-  checkoutUrl: "https://checkout.freemius.com/product/40149/plan/91541/" as string | null,
+  checkoutUrl: "https://checkout.freemius.com/product/49351/plan/87153/" as string | null,
   reportPrice: "£55",
 };
 
